@@ -1,6 +1,6 @@
 ---
 name: magicblock
-description: MagicBlock Ephemeral Rollups development patterns for Solana. Covers delegation/undelegation flows, dual-connection architecture (base layer + ER), cranks for scheduled tasks, VRF for verifiable randomness, private payments API, and TypeScript/Anchor integration. Use for high-performance gaming, real-time apps, private transfers, and fast transaction throughput on Solana.
+description: MagicBlock Ephemeral Rollups development patterns for Solana. Covers delegation/undelegation flows, dual-connection architecture (base layer + ER), cranks for scheduled tasks, VRF for verifiable randomness, private payments API, and TypeScript setup with @solana/kit + solana-kite + Codama clients. Use for high-performance gaming, real-time apps, private transfers, and fast transaction throughput on Solana.
 user-invocable: true
 ---
 
@@ -28,7 +28,7 @@ Use this Skill when the user asks for:
 ┌─────────────────┐     delegate      ┌─────────────────────┐
 │   Base Layer    │ ───────────────►  │  Ephemeral Rollup   │
 │    (Solana)     │                   │    (MagicBlock)     │
-│                 │  ◄───────────────  │                     │
+│                 │ ◄───────────────  │                     │
 └─────────────────┘    undelegate     └─────────────────────┘
      ~400ms                                  ~10-50ms
 ```
@@ -59,8 +59,36 @@ Use this Skill when the user asks for:
 - Undelegation (ephemeral rollup)
 
 ### 2. Pick the right connection
-- Base layer: `https://api.devnet.solana.com` (or mainnet)
-- Ephemeral rollup: `https://devnet.magicblock.app/`
+- Base layer: `https://api.devnet.solana.com`
+- Ephemeral rollup: `https://devnet-[us/as/eu].magicblock.app`
+
+On devnet, resolve endpoint and validator together via the devnet router when env overrides are not present. Do not hardcode validator addresses per region endpoint.
+
+The request:
+```
+curl --request POST \
+  --url https://devnet-router.magicblock.app/ \
+  --header 'Content-Type: application/json' \
+  --data '
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "getIdentity"
+}
+'
+```
+
+The response body:
+```
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "identity": "<VALIDATOR ADDRESS>",
+    "fqdn": "<ENDPOINT>"
+  }
+}
+```
 
 ### 3. Implement with MagicBlock-specific correctness
 Always be explicit about:
@@ -82,7 +110,7 @@ When you implement changes, provide:
 
 ## Progressive disclosure (read when needed)
 - Core delegation patterns: [delegation.md](delegation.md)
-- TypeScript frontend setup: [typescript-setup.md](typescript-setup.md)
+- TypeScript frontend setup (Kit + Kite + Codama): [typescript-setup.md](typescript-setup.md)
 - Cranks (scheduled tasks): [cranks.md](cranks.md)
 - VRF (randomness): [vrf.md](vrf.md)
 - Private Payments API: [private-payments.md](private-payments.md)

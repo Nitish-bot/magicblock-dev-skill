@@ -1,19 +1,10 @@
 # Resources & Reference
 
-## Environment Variables
-
-```bash
-EPHEMERAL_PROVIDER_ENDPOINT=https://devnet.magicblock.app/
-EPHEMERAL_WS_ENDPOINT=wss://devnet.magicblock.app/
-ROUTER_ENDPOINT=https://devnet-router.magicblock.app/
-WS_ROUTER_ENDPOINT=wss://devnet-router.magicblock.app/
-```
-
 ## Version Requirements
 
 | Software | Version |
 |----------|---------|
-| Solana | 2.3.13 |
+| Solana | 3.1.12 |
 | Rust | 1.85.0 |
 | Anchor | 0.32.1 |
 | Node | 24.10.0 |
@@ -27,12 +18,18 @@ WS_ROUTER_ENDPOINT=wss://devnet-router.magicblock.app/
 | Magic Context | `MagicContext1111111111111111111111111111111` |
 | Localnet Validator | `mAGicPQYBMvcYveUZA5F5UNNwyHvfYh5xkLS2Fr1mev` |
 
+## Devnet Endpoint Routing
+
+- Use `https://devnet-router.magicblock.app/` with `getIdentity` to resolve both validator identity and the best endpoint (`fqdn`).
+- Valid endpoint families are `devnet-us.magicblock.app`, `devnet-as.magicblock.app`, and `devnet-eu.magicblock.app`.
+- Do not hardcode validator addresses for these endpoints.
+
 ## Rust Dependencies
 
 ```toml
 [dependencies]
 anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
-ephemeral-rollups-sdk = { version = "0.6.5", features = ["anchor", "disable-realloc"] }
+ephemeral-rollups-sdk = { version = "0.8.5", features = ["anchor", "disable-realloc"] }
 
 # For cranks
 magicblock-magic-program-api = { version = "0.3.1", default-features = false }
@@ -48,8 +45,9 @@ ephemeral-vrf-sdk = { version = "0.2.1", features = ["anchor"] }
 ```json
 {
   "dependencies": {
-    "@coral-xyz/anchor": "^0.32.1",
-    "@magicblock-labs/ephemeral-rollups-sdk": "^0.6.5"
+    "@solana/kit": "6.1.0",
+    "solana-kite": "3.2.0",
+    "@magicblock-labs/ephemeral-rollups-kit": "0.8.5"
   }
 }
 ```
@@ -60,5 +58,5 @@ ephemeral-vrf-sdk = { version = "0.2.1", features = ["anchor"] }
 - [MagicBlock Engine Examples](https://github.com/magicblock-labs/magicblock-engine-examples)
 - [Ephemeral Rollups SDK (Rust)](https://crates.io/crates/ephemeral-rollups-sdk)
 - [Ephemeral VRF SDK (Rust)](https://crates.io/crates/ephemeral-vrf-sdk)
-- [NPM Package](https://www.npmjs.com/package/@magicblock-labs/ephemeral-rollups-sdk)
+- [NPM Package](https://www.npmjs.com/package/@magicblock-labs/ephemeral-rollups-kit)
 - [Private Payments API Reference](https://payments.magicblock.app/reference)

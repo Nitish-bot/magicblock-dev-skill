@@ -71,7 +71,7 @@ pub fn schedule_my_crank(ctx: Context<ScheduleCrank>, args: ScheduleCrankArgs) -
 ## Client-Side Crank Scheduling
 
 ```typescript
-import { MAGIC_PROGRAM_ID } from "@magicblock-labs/ephemeral-rollups-sdk";
+import { MAGIC_PROGRAM_ID } from "@magicblock-labs/ephemeral-rollups-kit";
 
 // CRITICAL: Send to Ephemeral Rollup (not base layer)
 const tx = await program.methods

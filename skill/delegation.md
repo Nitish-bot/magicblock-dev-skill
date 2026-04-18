@@ -8,7 +8,7 @@
 # Cargo.toml
 [dependencies]
 anchor-lang = { version = "0.32.1", features = ["init-if-needed"] }
-ephemeral-rollups-sdk = { version = "0.6.5", features = ["anchor", "disable-realloc"] }
+ephemeral-rollups-sdk = { version = "0.8.5", features = ["anchor", "disable-realloc"] }
 ```
 
 ### Imports
